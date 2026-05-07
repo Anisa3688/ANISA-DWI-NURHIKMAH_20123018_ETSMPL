@@ -9,41 +9,44 @@ class ProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 🔥 FUTURISTIC COLOR
-    const Color bgColor = Color(0xFF070B14);
-    const Color neonBlue = Color(0xFF00E5FF);
-    const Color neonPurple = Color(0xFF7F00FF);
+    // 🌸 FEMININE PINK STYLE
+    const Color bgColor = Color(0xFFFFF0F6);
+    const Color softPink = Color(0xFFFF4FA3);
+    const Color babyPink = Color(0xFFFFB6D9);
+    const Color darkPink = Color(0xFFC2185B);
 
     return Scaffold(
       backgroundColor: bgColor,
+
+      // 🌸 APPBAR
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        centerTitle: true,
         title: const Column(
           children: [
             Text(
-              'DEDEN TIO',
+              'ANISA DWI NURHIKMAH',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
-                letterSpacing: 2,
-                color: Colors.white,
+                letterSpacing: 1,
+                color: darkPink,
               ),
             ),
             Text(
               'NIM 20123009',
-              style: TextStyle(fontSize: 10, color: Colors.white38),
+              style: TextStyle(fontSize: 11, color: Colors.black54),
             ),
           ],
         ),
-        centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.bookmark_outline, color: Colors.white),
+            icon: const Icon(Icons.favorite_border, color: darkPink),
             onPressed: () => context.push('/todo'),
           ),
           IconButton(
-            icon: const Icon(Icons.settings, color: Colors.white),
+            icon: const Icon(Icons.settings, color: darkPink),
             onPressed: () => context.push('/native'),
           ),
         ],
@@ -51,14 +54,14 @@ class ProductPage extends StatelessWidget {
 
       body: BlocBuilder<ProductCubit, ProductState>(
         builder: (context, state) {
-          // 🔄 LOADING
+          // 🌸 LOADING
           if (state is ProductLoading) {
             return const Center(
-              child: CircularProgressIndicator(color: neonBlue),
+              child: CircularProgressIndicator(color: softPink),
             );
           }
 
-          // ✅ SUCCESS
+          // 🌸 SUCCESS
           if (state is ProductLoaded) {
             return ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -68,47 +71,55 @@ class ProductPage extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () => context.push('/detail/${item.id}'),
+
                   child: Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    padding: const EdgeInsets.all(12),
+                    margin: const EdgeInsets.only(bottom: 18),
+                    padding: const EdgeInsets.all(14),
+
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.03),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: neonBlue.withValues(alpha: 0.3),
+                      gradient: const LinearGradient(
+                        colors: [Colors.white, Color(0xFFFFE4F1)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
+
+                      borderRadius: BorderRadius.circular(25),
+
                       boxShadow: [
                         BoxShadow(
-                          color: neonPurple.withValues(alpha: 0.2),
+                          color: babyPink.withValues(alpha: 0.5),
                           blurRadius: 20,
-                          spreadRadius: -5,
+                          offset: const Offset(0, 8),
                         ),
                       ],
                     ),
+
                     child: Row(
                       children: [
-                        // 🔥 IMAGE WITH GLOW
+                        // 🌸 PRODUCT IMAGE
                         Container(
-                          padding: const EdgeInsets.all(6),
+                          padding: const EdgeInsets.all(10),
+
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: neonBlue.withValues(alpha: 0.5),
-                            ),
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: babyPink, width: 2),
                           ),
+
                           child: Image.network(
                             item.image,
-                            width: 80,
-                            height: 80,
+                            width: 85,
+                            height: 85,
                             fit: BoxFit.contain,
+
                             errorBuilder: (_, __, ___) =>
-                                const Icon(Icons.broken_image),
+                                const Icon(Icons.broken_image, color: softPink),
                           ),
                         ),
 
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 14),
 
-                        // 🔥 INFO
+                        // 🌸 PRODUCT INFO
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,55 +128,57 @@ class ProductPage extends StatelessWidget {
                                 item.name,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
+
                                 style: const TextStyle(
-                                  color: Colors.white,
                                   fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  color: Colors.black87,
                                 ),
                               ),
 
                               const SizedBox(height: 6),
 
                               Text(
-                                "ID: ${item.id}",
+                                "Product ID : ${item.id}",
                                 style: const TextStyle(
                                   fontSize: 11,
-                                  color: Colors.white38,
+                                  color: Colors.black45,
                                 ),
                               ),
 
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 10),
 
-                              // 🔥 PRICE NEON
-                              Text(
+                              // 🌸 PRICE
+                              const Text(
                                 "Rp249.000",
                                 style: TextStyle(
-                                  color: neonBlue,
+                                  color: softPink,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                  shadows: [
-                                    Shadow(color: neonBlue, blurRadius: 10),
-                                  ],
+                                  fontSize: 18,
                                 ),
                               ),
 
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 10),
 
-                              // 🔥 DISKON BADGE NEON
+                              // 🌸 BADGE
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
+                                  horizontal: 12,
+                                  vertical: 5,
                                 ),
+
                                 decoration: BoxDecoration(
                                   gradient: const LinearGradient(
-                                    colors: [neonPurple, neonBlue],
+                                    colors: [softPink, babyPink],
                                   ),
+
                                   borderRadius: BorderRadius.circular(20),
                                 ),
+
                                 child: const Text(
-                                  "DISKON 10%",
+                                  "SALE 10%",
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.white,
                                   ),
@@ -175,11 +188,7 @@ class ProductPage extends StatelessWidget {
                           ),
                         ),
 
-                        const Icon(
-                          Icons.arrow_forward_ios,
-                          color: Colors.white38,
-                          size: 16,
-                        ),
+                        const Icon(Icons.favorite, color: softPink, size: 22),
                       ],
                     ),
                   ),
@@ -188,12 +197,15 @@ class ProductPage extends StatelessWidget {
             );
           }
 
-          // ❌ ERROR
+          // 🌸 ERROR
           if (state is ProductError) {
             return Center(
               child: Text(
                 state.message,
-                style: const TextStyle(color: Colors.redAccent),
+                style: const TextStyle(
+                  color: Colors.redAccent,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             );
           }
@@ -202,21 +214,30 @@ class ProductPage extends StatelessWidget {
         },
       ),
 
-      // 🔥 FLOATING BUTTON CYBER
+      // 🌸 FLOATING BUTTON
       floatingActionButton: Container(
         decoration: BoxDecoration(
+          gradient: const LinearGradient(colors: [softPink, babyPink]),
+
           borderRadius: BorderRadius.circular(30),
-          gradient: const LinearGradient(colors: [neonPurple, neonBlue]),
+
           boxShadow: [
-            BoxShadow(color: neonBlue.withValues(alpha: 0.6), blurRadius: 20),
+            BoxShadow(color: babyPink.withValues(alpha: 0.7), blurRadius: 15),
           ],
         ),
+
         child: FloatingActionButton.extended(
           backgroundColor: Colors.transparent,
           elevation: 0,
+
           onPressed: () => context.push('/crypto'),
-          icon: const Icon(Icons.show_chart, color: Colors.white),
-          label: const Text('CRYPTO', style: TextStyle(color: Colors.white)),
+
+          icon: const Icon(Icons.shopping_bag, color: Colors.white),
+
+          label: const Text(
+            'CRYPTO',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
         ),
       ),
     );

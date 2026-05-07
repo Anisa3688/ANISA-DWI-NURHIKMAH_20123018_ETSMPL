@@ -11,31 +11,38 @@ class TodoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isarService = locator<IsarService>();
 
-    // 🔥 FUTURISTIC COLORS
-    const Color bgColor = Color(0xFF070B14);
-    const Color neonBlue = Color(0xFF00E5FF);
-    const Color neonPurple = Color(0xFF7F00FF);
+    // 🌸 FEMININE COLORS
+    const Color softPink = Color(0xFFFF5DA2);
+
+    const Color babyPink = Color(0xFFFFD6E7);
+
+    const Color darkPink = Color(0xFFC2185B);
+
+    const Color bgPink = Color(0xFFFFF7FB);
 
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: bgPink,
+
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
+
         title: const Column(
           children: [
             Text(
-              'CYBER BOOKMARK',
+              'ANISA BOOKMARK',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2,
-                color: Colors.white,
-                fontSize: 18,
+                letterSpacing: 1,
+                color: darkPink,
+                fontSize: 20,
               ),
             ),
+
             Text(
-              'DEDEN TIO • 20123009',
-              style: TextStyle(color: Colors.white38, fontSize: 10),
+              'ANISA DWI NURHIKMAH • 20123018',
+              style: TextStyle(color: Colors.black45, fontSize: 11),
             ),
           ],
         ),
@@ -43,58 +50,63 @@ class TodoPage extends StatelessWidget {
 
       body: StreamBuilder<List<Todo>>(
         stream: isarService.listenToBookmarks(),
+
         builder: (context, snapshot) {
-          // 🔄 LOADING
+          // 🌸 LOADING
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
-              child: CircularProgressIndicator(color: neonBlue),
+              child: CircularProgressIndicator(color: softPink),
             );
           }
 
-          // ❌ EMPTY
+          // 🌸 EMPTY
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(25),
+                    padding: const EdgeInsets.all(28),
+
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: neonBlue.withValues(alpha: 0.4),
-                      ),
+
+                      color: Colors.white,
+
                       boxShadow: [
                         BoxShadow(
-                          color: neonBlue.withValues(alpha: 0.4),
-                          blurRadius: 30,
+                          color: babyPink.withValues(alpha: 0.7),
+
+                          blurRadius: 25,
                         ),
                       ],
                     ),
+
                     child: const Icon(
-                      Icons.bookmark_border_rounded,
+                      Icons.favorite_border,
                       size: 70,
-                      color: neonBlue,
+                      color: softPink,
                     ),
                   ),
 
                   const SizedBox(height: 25),
 
                   const Text(
-                    'NO DATA SAVED',
+                    'NO BOOKMARK YET',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: darkPink,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 2,
-                      fontSize: 16,
+
+                      fontSize: 18,
                     ),
                   ),
 
                   const SizedBox(height: 10),
 
                   const Text(
-                    'Bookmark produk akan muncul di sini',
-                    style: TextStyle(color: Colors.white38, fontSize: 12),
+                    'Produk favorit akan tampil di sini 💕',
+                    style: TextStyle(color: Colors.black54, fontSize: 12),
                   ),
                 ],
               ),
@@ -105,40 +117,41 @@ class TodoPage extends StatelessWidget {
 
           return Column(
             children: [
-              // 🔥 HEADER INFO
+              // 🌸 HEADER CARD
               Container(
                 margin: const EdgeInsets.all(20),
-                padding: const EdgeInsets.all(16),
+
+                padding: const EdgeInsets.all(18),
+
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: neonBlue.withValues(alpha: 0.3)),
-                  gradient: LinearGradient(
-                    colors: [
-                      neonPurple.withValues(alpha: 0.15),
-                      neonBlue.withValues(alpha: 0.08),
-                    ],
-                  ),
+                  color: Colors.white,
+
+                  borderRadius: BorderRadius.circular(24),
+
                   boxShadow: [
                     BoxShadow(
-                      color: neonBlue.withValues(alpha: 0.2),
+                      color: babyPink.withValues(alpha: 0.5),
+
                       blurRadius: 20,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
+
                 child: Row(
                   children: [
                     Container(
                       padding: const EdgeInsets.all(14),
+
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
+
                         gradient: const LinearGradient(
-                          colors: [neonPurple, neonBlue],
+                          colors: [softPink, Color(0xFFFF9CC5)],
                         ),
                       ),
-                      child: const Icon(
-                        Icons.bookmarks_rounded,
-                        color: Colors.white,
-                      ),
+
+                      child: const Icon(Icons.favorite, color: Colors.white),
                     ),
 
                     const SizedBox(width: 15),
@@ -146,20 +159,24 @@ class TodoPage extends StatelessWidget {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+
                         children: [
                           Text(
                             '${bookmarks.length} ITEMS SAVED',
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: darkPink,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1,
+
+                              fontSize: 14,
                             ),
                           ),
+
                           const SizedBox(height: 4),
+
                           const Text(
                             'Realtime Isar Database',
                             style: TextStyle(
-                              color: Colors.white38,
+                              color: Colors.black45,
                               fontSize: 11,
                             ),
                           ),
@@ -170,11 +187,13 @@ class TodoPage extends StatelessWidget {
                 ),
               ),
 
-              // 🔥 LIST
+              // 🌸 LIST
               Expanded(
                 child: ListView.builder(
                   itemCount: bookmarks.length,
+
                   padding: const EdgeInsets.symmetric(horizontal: 16),
+
                   itemBuilder: (context, index) {
                     final item = bookmarks[index];
 
@@ -184,59 +203,71 @@ class TodoPage extends StatelessWidget {
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 18),
+
                       padding: const EdgeInsets.all(14),
+
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        color: Colors.white.withValues(alpha: 0.03),
-                        border: Border.all(
-                          color: neonBlue.withValues(alpha: 0.25),
-                        ),
+                        color: Colors.white,
+
+                        borderRadius: BorderRadius.circular(24),
+
                         boxShadow: [
                           BoxShadow(
-                            color: neonPurple.withValues(alpha: 0.15),
-                            blurRadius: 25,
-                            spreadRadius: -5,
+                            color: babyPink.withValues(alpha: 0.45),
+
+                            blurRadius: 18,
+                            offset: const Offset(0, 8),
                           ),
                         ],
                       ),
 
                       child: Row(
                         children: [
-                          // 🔥 IMAGE
+                          // 🌸 IMAGE
                           Container(
                             padding: const EdgeInsets.all(8),
+
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: neonBlue.withValues(alpha: 0.4),
-                              ),
+                              borderRadius: BorderRadius.circular(16),
+
+                              color: const Color(0xFFFFF0F6),
                             ),
+
                             child: Image.network(
                               item.imageUrl,
+
                               width: 70,
                               height: 70,
+
                               fit: BoxFit.contain,
+
                               errorBuilder: (_, __, ___) => const Icon(
                                 Icons.broken_image,
-                                color: Colors.white38,
+                                color: Colors.grey,
                               ),
                             ),
                           ),
 
                           const SizedBox(width: 14),
 
-                          // 🔥 INFO
+                          // 🌸 INFO
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
+
                               children: [
                                 Text(
                                   item.title,
+
                                   maxLines: 2,
+
                                   overflow: TextOverflow.ellipsis,
+
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: darkPink,
+
                                     fontWeight: FontWeight.bold,
+
                                     fontSize: 14,
                                   ),
                                 ),
@@ -247,7 +278,9 @@ class TodoPage extends StatelessWidget {
                                   children: [
                                     const Icon(
                                       Icons.access_time_rounded,
-                                      color: neonBlue,
+
+                                      color: softPink,
+
                                       size: 14,
                                     ),
 
@@ -255,8 +288,10 @@ class TodoPage extends StatelessWidget {
 
                                     Text(
                                       timeFormatted,
+
                                       style: const TextStyle(
-                                        color: Colors.white54,
+                                        color: Colors.black54,
+
                                         fontSize: 11,
                                       ),
                                     ),
@@ -267,22 +302,28 @@ class TodoPage extends StatelessWidget {
 
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
+                                    horizontal: 12,
+
                                     vertical: 5,
                                   ),
+
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(20),
+
                                     gradient: const LinearGradient(
-                                      colors: [neonPurple, neonBlue],
+                                      colors: [softPink, Color(0xFFFFA6C9)],
                                     ),
                                   ),
+
                                   child: const Text(
-                                    'SAVED',
+                                    'SAVED 💕',
+
                                     style: TextStyle(
                                       color: Colors.white,
+
                                       fontWeight: FontWeight.bold,
+
                                       fontSize: 10,
-                                      letterSpacing: 1,
                                     ),
                                   ),
                                 ),
@@ -290,39 +331,47 @@ class TodoPage extends StatelessWidget {
                             ),
                           ),
 
-                          // 🔥 DELETE BUTTON
+                          // 🌸 DELETE
                           Container(
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              border: Border.all(
-                                color: Colors.redAccent.withValues(alpha: 0.4),
-                              ),
+
+                              color: Colors.white,
+
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.redAccent.withValues(
+                                  color: Colors.pinkAccent.withValues(
                                     alpha: 0.3,
                                   ),
-                                  blurRadius: 15,
+
+                                  blurRadius: 12,
                                 ),
                               ],
                             ),
+
                             child: IconButton(
                               icon: const Icon(
-                                Icons.delete_forever_rounded,
-                                color: Colors.redAccent,
+                                Icons.delete_outline_rounded,
+
+                                color: Colors.pinkAccent,
                               ),
+
                               onPressed: () {
                                 isarService.deleteBookmark(item.id);
 
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    backgroundColor: Colors.black,
+                                    backgroundColor: darkPink,
+
                                     behavior: SnackBarBehavior.floating,
+
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
+                                      borderRadius: BorderRadius.circular(14),
                                     ),
+
                                     content: const Text(
-                                      'Bookmark deleted',
+                                      'Bookmark deleted 💔',
+
                                       style: TextStyle(color: Colors.white),
                                     ),
                                   ),

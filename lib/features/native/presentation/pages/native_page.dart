@@ -14,87 +14,121 @@ class _NativePageState extends State<NativePage> {
   String _batteryDisplay = '--';
   int _batteryRawValue = 0;
 
+  // 💙 GET BATTERY
   Future<void> _getBatteryLevel() async {
     try {
       final int result = await platform.invokeMethod('getBatteryLevel');
+
       setState(() {
         _batteryRawValue = result;
         _batteryDisplay = '$result%';
       });
     } on PlatformException catch (e) {
-      setState(() => _batteryDisplay = "Err");
+      setState(() {
+        _batteryDisplay = "Err";
+      });
+
       debugPrint("Error: ${e.message}");
     }
   }
 
+  // 💙 SHOW TOAST
   Future<void> _showNativeToast() async {
     try {
       await platform.invokeMethod('showToast', {
-        "message": "DEDEN TIO - 20123009 🚀",
+        "message": "ANISA DWI NURHIKMAH 💙",
       });
     } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
-    const Color neon = Color(0xFF00FFCC);
+    // 💙 ESTETIK BLUE COLORS
+    const Color softBlue = Color(0xFF6EC6FF);
+
+    const Color skyBlue = Color(0xFFEAF6FF);
+
+    const Color darkBlue = Color(0xFF1565C0);
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.white,
+
+      // 💙 APPBAR
       appBar: AppBar(
-        title: const Text('CYBER HARDWARE', style: TextStyle(letterSpacing: 2)),
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.white,
+        elevation: 0,
         centerTitle: true,
+
+        title: const Text(
+          'ANISA DEVICE',
+          style: TextStyle(
+            color: darkBlue,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1,
+          ),
+        ),
       ),
 
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.black, Color(0xFF050505)],
+            colors: [Colors.white, Color(0xFFF4FAFF)],
+
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
         ),
+
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
+
           child: Column(
             children: [
-              // 🔋 BATTERY CORE
+              // 💙 BATTERY CARD
               Container(
                 width: double.infinity,
+
                 padding: const EdgeInsets.symmetric(vertical: 40),
+
                 decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: neon),
+                  color: Colors.white,
+
+                  borderRadius: BorderRadius.circular(30),
+
                   boxShadow: [
                     BoxShadow(
-                      color: neon.withOpacity(0.5),
-                      blurRadius: 25,
-                      spreadRadius: -10,
+                      color: softBlue.withValues(alpha: 0.25),
+
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
+
                 child: Column(
                   children: [
                     Text(
-                      "ENERGY CORE",
+                      "BATTERY STATUS",
                       style: TextStyle(
-                        color: neon.withOpacity(.6),
-                        fontSize: 10,
+                        color: darkBlue.withValues(alpha: 0.7),
+
+                        fontSize: 11,
                         letterSpacing: 2,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
+
                     const SizedBox(height: 30),
 
-                    _buildBatteryIcon(neon),
+                    // 💙 BATTERY ICON
+                    _buildBatteryIcon(softBlue),
 
                     const SizedBox(height: 20),
 
                     Text(
                       _batteryDisplay,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: Colors.black87,
                         fontSize: 48,
                         fontWeight: FontWeight.bold,
                       ),
@@ -103,8 +137,8 @@ class _NativePageState extends State<NativePage> {
                     Text(
                       "POWER LEVEL",
                       style: TextStyle(
-                        color: neon,
-                        fontSize: 10,
+                        color: darkBlue,
+                        fontSize: 11,
                         letterSpacing: 1,
                       ),
                     ),
@@ -114,31 +148,38 @@ class _NativePageState extends State<NativePage> {
 
               const SizedBox(height: 40),
 
+              // 💙 BUTTON CARD
               _buildCard(
-                title: "SCAN BATTERY",
-                subtitle: "Retrieve power data from system",
-                icon: Icons.bolt,
-                color: neon,
+                title: "CHECK BATTERY",
+                subtitle: "Retrieve battery information",
+
+                icon: Icons.battery_charging_full,
+
+                color: softBlue,
+
                 onTap: _getBatteryLevel,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
 
               _buildCard(
-                title: "TRIGGER SIGNAL",
-                subtitle: "Send native toast command",
-                icon: Icons.wifi_tethering,
-                color: neon,
+                title: "SHOW MESSAGE",
+                subtitle: "Send toast notification",
+
+                icon: Icons.favorite,
+
+                color: softBlue,
+
                 onTap: _showNativeToast,
               ),
 
               const SizedBox(height: 40),
 
               Text(
-                "SYSTEM LINKED VIA METHOD CHANNEL",
+                "CONNECTED WITH METHOD CHANNEL",
                 style: TextStyle(
-                  color: Colors.white24,
-                  fontSize: 9,
+                  color: Colors.black45,
+                  fontSize: 10,
                   letterSpacing: 1,
                 ),
               ),
@@ -149,32 +190,45 @@ class _NativePageState extends State<NativePage> {
     );
   }
 
-  // 🔋 CYBER BATTERY
-  Widget _buildBatteryIcon(Color neon) {
+  // 💙 BATTERY ICON
+  Widget _buildBatteryIcon(Color color) {
     return Container(
-      width: 140,
+      width: 150,
       height: 60,
+
       decoration: BoxDecoration(
-        border: Border.all(color: neon),
-        borderRadius: BorderRadius.circular(10),
+        color: Colors.white,
+
+        border: Border.all(color: color, width: 2),
+
+        borderRadius: BorderRadius.circular(14),
       ),
+
       child: Stack(
         children: [
+          // 💙 BATTERY BAR
           AnimatedContainer(
             duration: const Duration(milliseconds: 500),
-            width: (_batteryRawValue / 100) * 140,
+
+            width: (_batteryRawValue / 100) * 150,
+
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [neon, neon.withOpacity(0.3)]),
-              borderRadius: BorderRadius.circular(8),
+              gradient: LinearGradient(
+                colors: [color, color.withValues(alpha: 0.4)],
+              ),
+
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
-          Center(child: Icon(Icons.bolt, color: Colors.black, size: 30)),
+
+          // 💙 ICON
+          const Center(child: Icon(Icons.bolt, color: Colors.white, size: 28)),
         ],
       ),
     );
   }
 
-  // 🔲 CYBER CARD
+  // 💙 CARD BUTTON
   Widget _buildCard({
     required String title,
     required String subtitle,
@@ -182,48 +236,75 @@ class _NativePageState extends State<NativePage> {
     required Color color,
     required VoidCallback onTap,
   }) {
+    const Color darkBlue = Color(0xFF1565C0);
+
+    const Color skyBlue = Color(0xFFEAF6FF);
+
     return GestureDetector(
       onTap: onTap,
+
       child: Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(20),
+
         decoration: BoxDecoration(
-          color: Colors.black,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: color),
+          color: Colors.white,
+
+          borderRadius: BorderRadius.circular(24),
+
           boxShadow: [
             BoxShadow(
-              color: color.withOpacity(0.4),
-              blurRadius: 20,
-              spreadRadius: -5,
+              color: color.withValues(alpha: 0.2),
+
+              blurRadius: 15,
+              offset: const Offset(0, 8),
             ),
           ],
         ),
+
         child: Row(
           children: [
-            Icon(icon, color: color, size: 30),
+            // 💙 ICON
+            Container(
+              padding: const EdgeInsets.all(14),
+
+              decoration: BoxDecoration(
+                color: skyBlue,
+
+                borderRadius: BorderRadius.circular(16),
+              ),
+
+              child: Icon(icon, color: darkBlue, size: 28),
+            ),
+
             const SizedBox(width: 16),
 
+            // 💙 TEXT
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    color: color,
+                  style: const TextStyle(
+                    color: darkBlue,
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
+
+                    fontSize: 15,
                   ),
                 ),
+
+                const SizedBox(height: 4),
+
                 Text(
                   subtitle,
-                  style: const TextStyle(color: Colors.white38, fontSize: 11),
+                  style: const TextStyle(color: Colors.black54, fontSize: 11),
                 ),
               ],
             ),
 
             const Spacer(),
 
-            Icon(Icons.chevron_right, color: color),
+            Icon(Icons.chevron_right_rounded, color: darkBlue),
           ],
         ),
       ),

@@ -14,41 +14,52 @@ class DetailPage extends StatelessWidget {
     final productService = locator<ProductService>();
     final isarService = locator<IsarService>();
 
-    // 🔥 FUTURISTIC COLOR
-    const Color bgColor = Color(0xFF070B14);
-    const Color neonBlue = Color(0xFF00E5FF);
-    const Color neonPurple = Color(0xFF7F00FF);
+    // 🌸 FEMININE COLORS
+    const Color bgPink = Color(0xFFFFF3F8);
+    const Color softPink = Color(0xFFFF5DA2);
+    const Color babyPink = Color(0xFFFFC1DD);
+    const Color darkPink = Color(0xFFC2185B);
 
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: bgPink,
+
+      // 🌸 APPBAR
       appBar: AppBar(
-        title: const Text(
-          "DEDEN TIO",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
-            color: Colors.white,
-          ),
-        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        foregroundColor: Colors.white,
+        foregroundColor: darkPink,
+
+        title: const Text(
+          "ANISA DWI NURHIKMAH",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1,
+            color: darkPink,
+          ),
+        ),
       ),
+
       body: FutureBuilder<Product?>(
         future: productService.fetchProductDetail(productId),
+
         builder: (context, snapshot) {
+          // 🌸 LOADING
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
-              child: CircularProgressIndicator(color: neonBlue),
+              child: CircularProgressIndicator(color: softPink),
             );
           }
 
+          // 🌸 ERROR
           if (snapshot.hasError || !snapshot.hasData || snapshot.data == null) {
             return const Center(
               child: Text(
-                "ERROR LOAD DATA",
-                style: TextStyle(color: Colors.redAccent),
+                "FAILED LOAD DATA",
+                style: TextStyle(
+                  color: Colors.redAccent,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             );
           }
@@ -61,53 +72,69 @@ class DetailPage extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+
                     children: [
-                      // 🔥 IMAGE + GLOW + BADGE
+                      // 🌸 IMAGE CARD
                       Stack(
                         children: [
                           Container(
-                            height: 320,
+                            height: 340,
                             width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.03),
+
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [Colors.white, Color(0xFFFFE4F1)],
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                              ),
                             ),
+
                             child: Center(
                               child: Container(
+                                padding: const EdgeInsets.all(20),
+
                                 decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(30),
+
                                   boxShadow: [
                                     BoxShadow(
-                                      color: neonBlue.withValues(alpha: 0.4),
-                                      blurRadius: 40,
-                                      spreadRadius: 5,
+                                      color: babyPink.withValues(alpha: 0.7),
+                                      blurRadius: 30,
+                                      spreadRadius: -5,
                                     ),
                                   ],
                                 ),
+
                                 child: Image.network(
                                   product.image,
-                                  height: 250,
+                                  height: 240,
                                   fit: BoxFit.contain,
                                 ),
                               ),
                             ),
                           ),
 
-                          // 🔥 BADGE
+                          // 🌸 SALE BADGE
                           Positioned(
                             top: 20,
                             left: 20,
+
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
+                                horizontal: 14,
+                                vertical: 7,
                               ),
+
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [neonPurple, neonBlue],
+                                  colors: [softPink, babyPink],
                                 ),
+
                                 borderRadius: BorderRadius.circular(20),
                               ),
+
                               child: const Text(
-                                "DISKON 10%",
+                                "SALE 10%",
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 11,
@@ -119,71 +146,73 @@ class DetailPage extends StatelessWidget {
                         ],
                       ),
 
+                      // 🌸 DETAIL CONTENT
                       Padding(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(22),
+
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+
                           children: [
                             Text(
                               product.name,
                               style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
+                                color: Colors.black87,
+                                fontSize: 22,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
 
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 12),
 
-                            // 🔥 PRICE GLOW
-                            Text(
+                            // 🌸 PRICE
+                            const Text(
                               "Rp249.000",
                               style: TextStyle(
-                                color: neonBlue,
-                                fontSize: 22,
+                                color: softPink,
+                                fontSize: 26,
                                 fontWeight: FontWeight.bold,
-                                shadows: [
-                                  Shadow(color: neonBlue, blurRadius: 15),
-                                ],
                               ),
                             ),
 
                             const SizedBox(height: 10),
 
                             const Text(
-                              "Seller: DEDEN TIO (20123009)",
+                              "Seller : ANISA DWI NURHIKMAH (20123018)",
                               style: TextStyle(
-                                color: Colors.white38,
+                                color: Colors.black54,
                                 fontSize: 12,
                               ),
                             ),
 
                             const SizedBox(height: 20),
 
-                            const Divider(color: Colors.white12),
+                            Divider(color: babyPink, thickness: 1),
 
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 15),
 
                             const Text(
-                              "DESKRIPSI",
+                              "DESCRIPTION",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: darkPink,
                                 fontWeight: FontWeight.bold,
+                                fontSize: 15,
                               ),
                             ),
 
                             const SizedBox(height: 10),
 
                             const Text(
-                              "Produk berkualitas tinggi dengan desain futuristik dan performa maksimal.",
+                              "Produk cantik dengan kualitas premium, desain elegan, dan tampilan modern yang cocok untuk gaya fashionable masa kini.",
                               style: TextStyle(
-                                color: Colors.white54,
-                                height: 1.5,
+                                color: Colors.black54,
+                                height: 1.6,
                               ),
                             ),
 
-                            const SizedBox(height: 25),
+                            const SizedBox(height: 30),
 
+                            // 🌸 FEATURE
                             _buildFeatureInfo(),
                           ],
                         ),
@@ -193,42 +222,59 @@ class DetailPage extends StatelessWidget {
                 ),
               ),
 
-              // 🔥 BOTTOM BUTTON CYBER
+              // 🌸 BOTTOM BUTTON
               Container(
                 padding: const EdgeInsets.all(16),
+
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.03),
-                  border: Border(top: BorderSide(color: Colors.white10)),
+                  color: Colors.white,
+
+                  boxShadow: [
+                    BoxShadow(
+                      color: babyPink.withValues(alpha: 0.4),
+                      blurRadius: 15,
+                      offset: const Offset(0, -5),
+                    ),
+                  ],
                 ),
+
                 child: Row(
                   children: [
-                    _iconButton(Icons.chat_bubble_outline),
+                    _iconButton(Icons.favorite_border),
+
                     const SizedBox(width: 10),
 
                     Expanded(
                       child: SizedBox(
-                        height: 55,
+                        height: 58,
+
                         child: Container(
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [neonPurple, neonBlue],
+                              colors: [softPink, babyPink],
                             ),
-                            borderRadius: BorderRadius.circular(15),
+
+                            borderRadius: BorderRadius.circular(18),
+
                             boxShadow: [
                               BoxShadow(
-                                color: neonBlue.withValues(alpha: 0.6),
+                                color: babyPink.withValues(alpha: 0.7),
                                 blurRadius: 20,
                               ),
                             ],
                           ),
+
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.transparent,
+
                               shadowColor: Colors.transparent,
+
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15),
+                                borderRadius: BorderRadius.circular(18),
                               ),
                             ),
+
                             onPressed: () async {
                               await isarService.saveBookmark(
                                 product.name,
@@ -241,12 +287,14 @@ class DetailPage extends StatelessWidget {
                                 );
                               }
                             },
+
                             child: const Text(
-                              "BUY NOW",
+                              "SHOP NOW",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                                 letterSpacing: 1,
+                                fontSize: 15,
                               ),
                             ),
                           ),
@@ -263,29 +311,41 @@ class DetailPage extends StatelessWidget {
     );
   }
 
+  // 🌸 ICON BUTTON
   Widget _iconButton(IconData icon) {
+    const Color babyPink = Color(0xFFFFC1DD);
+    const Color softPink = Color(0xFFFF5DA2);
+
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
+
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.white24),
-        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+
+        borderRadius: BorderRadius.circular(16),
+
+        border: Border.all(color: babyPink, width: 1.5),
       ),
-      child: Icon(icon, color: Colors.white),
+
+      child: Icon(icon, color: softPink),
     );
   }
 
+  // 🌸 FEATURE INFO
   Widget _buildFeatureInfo() {
-    return Row(
+    return const Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: const [
-        _FeatureItem(Icons.verified, "ORI"),
-        _FeatureItem(Icons.flash_on, "FAST"),
-        _FeatureItem(Icons.security, "SECURE"),
+
+      children: [
+        _FeatureItem(Icons.verified, "PREMIUM"),
+        _FeatureItem(Icons.favorite, "BEAUTY"),
+        _FeatureItem(Icons.security, "SAFE"),
       ],
     );
   }
 }
 
+// 🌸 FEATURE ITEM
 class _FeatureItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -294,13 +354,22 @@ class _FeatureItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color neonBlue = Color(0xFF00E5FF);
+    const Color softPink = Color(0xFFFF5DA2);
 
     return Column(
       children: [
-        Icon(icon, color: neonBlue),
-        const SizedBox(height: 4),
-        Text(label, style: const TextStyle(fontSize: 10, color: Colors.white)),
+        Icon(icon, color: softPink, size: 28),
+
+        const SizedBox(height: 6),
+
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 11,
+            color: Colors.black87,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ],
     );
   }

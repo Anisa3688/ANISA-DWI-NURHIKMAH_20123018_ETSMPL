@@ -23,9 +23,7 @@ class Product {
       id: json['id'].toString(),
       // Kita biarkan name murni di sini, manipulasi NIM dilakukan di Repository
       name: json['title'] ?? 'Tanpa Nama',
-      image: imageUrl.isNotEmpty
-          ? imageUrl
-          : 'https://fakestoreapi.com/products',
+      image: imageUrl.isNotEmpty ? imageUrl : 'https://via.placeholder.com/150',
     );
   }
 

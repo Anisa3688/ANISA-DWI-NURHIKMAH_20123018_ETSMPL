@@ -21,7 +21,7 @@ class _SplashPageState extends State<SplashPage>
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
 
-    // Delay sesuai NIM (20123009 → 9 detik)
+    // 🌸 Delay sesuai NIM
     Future.delayed(const Duration(seconds: 9), () {
       if (mounted) context.go('/');
     });
@@ -35,113 +35,140 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   Widget build(BuildContext context) {
-    const Color neonPurple = Color(0xFF7F00FF);
-    const Color neonBlue = Color(0xFF00E5FF);
+    // 🌸 FEMININE COLORS
+    const Color softPink = Color(0xFFFF5DA2);
+    const Color babyPink = Color(0xFFFFC1DD);
+    const Color darkPink = Color(0xFFC2185B);
 
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF05010A), Color(0xFF0F0524), Color(0xFF1A0B3A)],
+            colors: [Color(0xFFFFF5FA), Color(0xFFFFE4F1), Color(0xFFFFD3E8)],
+
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
         ),
+
         child: Stack(
           children: [
-            // 🔥 Glow Background
-            Positioned(top: -80, left: -80, child: _glowCircle(neonPurple)),
-            Positioned(bottom: -80, right: -80, child: _glowCircle(neonBlue)),
+            // 🌸 GLOW BACKGROUND
+            Positioned(top: -80, left: -80, child: _glowCircle(babyPink)),
 
+            Positioned(bottom: -80, right: -80, child: _glowCircle(softPink)),
+
+            // 🌸 CENTER CONTENT
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+
                 children: [
-                  // 🔥 Animated Neon Logo
+                  // 🌸 ANIMATED LOGO
                   AnimatedBuilder(
                     animation: _controller,
+
                     builder: (context, child) {
                       return Container(
-                        padding: const EdgeInsets.all(25),
+                        padding: const EdgeInsets.all(28),
+
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            colors: [neonPurple, neonBlue],
+
+                          gradient: const LinearGradient(
+                            colors: [softPink, babyPink],
                           ),
+
                           boxShadow: [
                             BoxShadow(
-                              color: neonPurple.withValues(alpha: 0.6),
+                              color: softPink.withValues(alpha: 0.5),
+
                               blurRadius: 30 + (_controller.value * 20),
+
                               spreadRadius: 5,
                             ),
                           ],
                         ),
+
                         child: const Icon(
-                          Icons.flash_on_rounded,
-                          size: 70,
+                          Icons.favorite_rounded,
+                          size: 75,
                           color: Colors.white,
                         ),
                       );
                     },
                   ),
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 35),
 
-                  // 🔥 Nama
+                  // 🌸 NAME
                   const Text(
-                    'DEDEN TIO',
+                    'ANISA DWI NURHIKMAH',
+                    textAlign: TextAlign.center,
+
                     style: TextStyle(
-                      fontSize: 32,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 4,
-                      color: Colors.white,
+                      letterSpacing: 2,
+                      color: darkPink,
                     ),
                   ),
 
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
 
-                  // 🔥 Subtitle
+                  // 🌸 SUBTITLE
                   Text(
-                    'FUTURE STORE SYSTEM',
+                    'BEAUTY STORE SYSTEM',
                     style: TextStyle(
                       fontSize: 12,
                       letterSpacing: 3,
-                      color: neonBlue.withValues(alpha: 0.8),
+                      color: darkPink.withValues(alpha: 0.7),
                     ),
                   ),
 
                   const SizedBox(height: 50),
 
-                  // 🔥 Progress futuristic
+                  // 🌸 PROGRESS BAR
                   SizedBox(
-                    width: 150,
-                    child: LinearProgressIndicator(
-                      minHeight: 4,
-                      backgroundColor: Colors.white10,
-                      valueColor: const AlwaysStoppedAnimation<Color>(neonBlue),
+                    width: 170,
+
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+
+                      child: const LinearProgressIndicator(
+                        minHeight: 6,
+                        backgroundColor: Colors.white,
+                        valueColor: AlwaysStoppedAnimation<Color>(softPink),
+                      ),
                     ),
                   ),
 
                   const SizedBox(height: 20),
 
+                  // 🌸 NIM
                   const Text(
-                    'NIM: 20123009',
-                    style: TextStyle(color: Colors.white38, letterSpacing: 1),
+                    'NIM : 20123018',
+                    style: TextStyle(
+                      color: Colors.black54,
+                      letterSpacing: 1,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
             ),
 
-            // 🔥 Footer
+            // 🌸 FOOTER
             const Positioned(
               bottom: 40,
               left: 0,
               right: 0,
+
               child: Center(
                 child: Text(
-                  'SYSTEM INITIALIZING...',
+                  'LOADING APPLICATION...',
                   style: TextStyle(
-                    color: Colors.white24,
+                    color: Colors.black38,
                     fontSize: 10,
                     letterSpacing: 2,
                   ),
@@ -154,18 +181,22 @@ class _SplashPageState extends State<SplashPage>
     );
   }
 
+  // 🌸 GLOW CIRCLE
   Widget _glowCircle(Color color) {
     return Container(
-      width: 200,
-      height: 200,
+      width: 220,
+      height: 220,
+
       decoration: BoxDecoration(
         shape: BoxShape.circle,
+
         color: color.withValues(alpha: 0.15),
+
         boxShadow: [
           BoxShadow(
             color: color.withValues(alpha: 0.4),
-            blurRadius: 80,
-            spreadRadius: 20,
+            blurRadius: 90,
+            spreadRadius: 25,
           ),
         ],
       ),
